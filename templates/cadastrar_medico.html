@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ADM - Cadastrar Médico</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body class="w3-light-grey">
+    <div class="w3-bar w3-black w3-card">
+        <div class="w3-center w3-padding-16">
+            <a href="/admin" style="text-decoration:none">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo SUA" style="height:60px;">
+            </a>  
+        </div>
+        <a href="/admin" class="w3-bar-item w3-button w3-mobile">Cadastrar horario</a>
+        <a href="/admin/cadastrar_medico" class="w3-bar-item w3-button w3-mobile">Cadastrar Medico</a>
+        <a href="/admin/cadastrar_cliente" class="w3-bar-item w3-button w3-mobile">Cadastrar paciente</a>
+        <a href="/sair" class="w3-bar-item w3-button w3-mobile w3-right">Sair</a>
+        </div>
+
+    <div class="w3-content w3-margin-top" style="max-width:800px;">
+        <div class="w3-container w3-white w3-padding-24 w3-card w3-round">
+            <h2 class="w3-center">Novo Cadastro de Médico</h2>
+            
+            <form action="/admin/salvar_medico" method="POST">
+                <div class="w3-section">
+                    <label><b>Nome Completo do Doutor(a)</b></label>
+                    <input class="w3-input w3-border w3-round" type="text" name="nome_medico" required placeholder="Ex: Dr. Wellington Pontes">
+                </div>
+
+                <div class="w3-section">
+                    <label><b>Especialidade (Chave do Sistema)</b></label>
+                    <select class="w3-select w3-border w3-round" name="especialidade" required>
+                        <option value="" disabled selected>Escolha a área</option>
+                        <option value="Clinico">Clínico Geral</option>
+                        <option value="Gereatria">Geriatria</option>
+                        <option value="Dentista">Dentista</option>
+                        <option value="Pediatria">Pediatria</option>
+                    </select>
+                    <p class="w3-small w3-text-grey">* Use a mesma especialidade que aparece na busca da Home.</p>
+                </div>
+
+                <button type="submit" class="w3-button w3-black w3-block w3-round-large w3-padding-large">
+                    <i class="fa fa-save"></i> SALVAR MÉDICO
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

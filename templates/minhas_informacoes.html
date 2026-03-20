@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <title>Document</title>
+</head>
+<body>
+ <div class="w3-bar w3-black">
+        <div class="w3-center">
+            <a href="/home" style="text-decoration:none">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo SUA" style="height:60px;">
+            </a>    
+        </div>
+        <a href="/"  class="w3-bar-item w3-button w3-mobile">Home</a>
+        <a href="/minhas_informacoes" class="w3-bar-item w3-button w3-mobile">minhas informações</a>
+        <a href="/meus_agendamentos" class="w3-bar-item w3-button w3-mobile">Meus Agendamentos</a>
+        <a href="/sair" class="w3-bar-item w3-button w3-mobile w3-right">sair</a>
+    </div>
+
+<div class="w3-container w3-content" style="max-width:800px; margin-top:20px;">
+    <div class="w3-card-4 w3-white w3-round-large">
+        <header class="w3-container w3-black w3-round-large">
+            <h1 class="w3-center">Minhas Informações</h1>
+        </header>
+
+        <div class="w3-container w3-padding-24">
+            <div class="w3-row-padding">
+                <div class="w3-col m6">
+                    <p><i class="fa fa-user w3-text-black"></i> <strong>Nome:</strong> {{ usuario.nome }}</p>
+                    <p><i class="fa fa-id-card w3-text-black"></i> <strong>CPF:</strong> {{ usuario.cpf }}</p>
+                    <p><i class="fa fa-envelope w3-text-black"></i> <strong>Email:</strong> {{ usuario.email }}</p>
+                </div>
+                <div class="w3-col m6">
+                    <p><i class="fa fa-map-marker w3-text-black"></i> <strong>Endereço:</strong> {{ usuario.rua }}, {{ usuario.numero }}</p>
+                    <p><i class="fa fa-globe w3-text-black"></i> <strong>Cidade:</strong> {{ usuario.cidade }} - {{ usuario.estado }}</p>
+                    <p><i class="fa fa-code w3-text-black"></i> <strong>CEP:</strong> {{ usuario.cep }}</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="w3-center">
+                <a href="#" class="w3-button w3-black w3-border-red w3-round ">Alterar Senha</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>

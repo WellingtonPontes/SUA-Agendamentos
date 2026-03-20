@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Agendamentos</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body class="w3-light-grey">
+
+ <div class="w3-bar w3-black">
+        <div class="w3-center">
+            <a href="/home" style="text-decoration:none">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo SUA" style="height:60px;">
+            </a>    
+        </div>
+        <a href="/"  class="w3-bar-item w3-button w3-mobile">Home</a>
+        <a href="/minhas_informacoes" class="w3-bar-item w3-button w3-mobile">minhas informações</a>
+        <a href="/meus_agendamentos" class="w3-bar-item w3-button w3-mobile">Meus Agendamentos</a>
+        <a href="/sair" class="w3-bar-item w3-button w3-mobile w3-right">sair</a>
+    </div>
+
+    <div class="w3-content w3-margin-top" style="max-width:900px;">
+        <header class="w3-container">
+            <h3><i class="fa fa-calendar-check-o w3-margin-right"></i>Suas Consultas Marcadas</h3>
+            <hr class="w3-border-black ">
+        </header>
+
+        <div class="w3-row-padding">
+            {% for consulta in consultas %}
+            <div class="w3-col l12 m12 w3-margin-bottom">
+                <div class="w3-card-4 w3-white w3-display-container">
+                    <div class="w3-black" style="width:8px; height:100%; position:absolute; left:0; top:0;"></div>
+                    
+                    <div class="w3-container w3-padding-16" style="margin-left:15px;">
+                        <div class="w3-row">
+                            <div class="w3-col s8">
+                                <h4 class="w3-margin-0"><b>{{ consulta['medico_nome'] }}</b></h4>
+                                <p class="w3-text-grey w3-margin-0">{{ consulta['especialidade'] }}</p>
+                            </div>
+                            <div class="w3-col s4 w3-right-align">
+                                <span class="w3-tag w3-round w3-light-blue"><i class="fa fa-clock-o"></i> {{ consulta['hora'] }}</span>
+                                    <p class="w3-small w3-margin-0">
+                                        {% if consulta['data'] >= hoje %}
+                                            <i class="fa fa-calendar"></i> {{ consulta['data'] }}
+                                        {% else %}
+                                            <span class="w3-text-red">Essa consulta já aconteceu</span>
+                                        {% endif %}
+                                    </p>
+                            </div>
+                        </div>
+
+                        <div class="w3-margin-top">
+                            <form action="/cancelar_agendamento" method="POST" style="display:inline;">
+                                <input type="hidden" name="id_agendamento" value="{{ consulta['id'] }}">
+                                <button type="submit" class="w3-button w3-small w3-red w3-round">
+                                    <i class="fa fa-trash"></i> Cancelar
+                                </button>
+                            </form>
+                                <!-- <button class="w3-button w3-small w3-border w3-round w3-margin-left">Ver Instruções</button> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="w3-container w3-center w3-padding-64">
+                <i class="fa fa-search w3-xxlarge w3-text-grey"></i>
+                <p class="w3-text-grey">Você ainda não possui nenhum agendamento realizado.</p>
+                <a href="/" class="w3-button w3-blue w3-round">Agendar Agora</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

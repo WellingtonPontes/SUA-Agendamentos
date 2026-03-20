@@ -1,45 +1,76 @@
-body {
+* {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
-}
+.corpo-calendario {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 50vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
 
-.App {
-    text-align: center;
-}
+        /* Container do calendário com estilo moderno */
+        .calendario {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            width: 340px;
+        }
 
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+        /* Cabeçalho do calendário com mês e ano */
+        .calendario-header {
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
 
-.App-header {
-    background-color: #282c34;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
+        /* Estilização da tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-.App-link {
-    color: #61dafb;
-}
+        /* Estilo dos cabeçalhos dos dias */
+        th {
+            background-color: #f4f4f4;
+            padding: 10px;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            color: #666;
+        }
 
-.heart {
-    color: #ff0000;
-}
+        /* Estilo das células de dias */
+        td {
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            transition: background-color 0.3s ease;
+        }
 
-.small {
-    font-size: 0.75rem;
-}
+        /* Efeito de hover nos dias */
+        td:hover {
+            background-color: #e6f2ff;
+            cursor: pointer;
+        }
+
+        /* Destaque para o dia atual */
+        .dia-atual {
+            background-color: #4a90e2;
+            color: white;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+
+        /* Dias de fim de semana com cor diferente */
+        .fim-de-semana {
+            color: #888;
+        }
